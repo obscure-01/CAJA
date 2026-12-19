@@ -147,3 +147,6 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Private project documentation
+/CAJA — Project Baseline Document.pdf
