@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ============================================================================
+ * CAJA Semantic Design Tokens
+ * - Secondary Appearance (:root / .light): Warm Cream Paper
+ *   - Reconciled elevated surface: #E8DEC8 (Linen), hover: #DFD3B8 (Pressed Linen)
+ *   - Normal accent text uses --primary-text (#78440A -> 5.38:1 on #DFD3B8),
+ *     never #8F530E on #DFD3B8.
+ * - Primary Default Appearance (.dark): Dark Wood & Forest
+ *   - Interactive control border: #8A6343 (>= 3.24:1 across Pitch/Coal/Char/Bark)
+ * ============================================================================ */
+
+:root,
+.light {
+  color-scheme: light;
+  --background: #faf6ec;
+  --foreground: #1c120a;
+  --foreground-secondary: #4a321e;
+
+  --card: #f3ebda;
+  --card-foreground: #1c120a;
+  --popover: #faf6ec;
+  --popover-foreground: #1c120a;
+
+  --muted: #e8dec8;
+  --muted-foreground: #634429;
+  --surface-hover: #dfd3b8;
+
+  --label-accent: #734b24;
+
+  --primary: #8f530e;
+  --primary-hover: #78440a;
+  --primary-foreground: #faf6ec;
+  --primary-text: #78440a;
+
+  --secondary: #e8dec8;
+  --secondary-foreground: #1c120a;
+  --accent: #e8dec8;
+  --accent-foreground: #1c120a;
+
+  --border: #d6c5a9;
+  --border-strong: #7d5d40;
+  --input: #7d5d40;
+  --ring: #8f530e;
+
+  --positive: #25611b;
+  --positive-subtle: #e3eedf;
+  --negative: #a12c19;
+  --negative-subtle: #f5e2dd;
+  --destructive: #a12c19;
+  --destructive-foreground: #faf6ec;
+  --warning: #7d5012;
+  --warning-subtle: #f2e6cf;
+
+  --chart-income: #25611b;
+  --chart-expense: #a12c19;
+  --chart-projected: #78440a;
+  --chart-grid: #d6c5a9;
+  --chart-axis: #634429;
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0d0804;
+  --foreground: #f5eedd;
+  --foreground-secondary: #d4aa78;
+
+  --card: #160c06;
+  --card-foreground: #f5eedd;
+  --popover: #160c06;
+  --popover-foreground: #f5eedd;
+
+  --muted: #221208;
+  --muted-foreground: #b88458;
+  --surface-hover: #2a1608;
+
+  --label-accent: #c88040;
+
+  --primary: #d4860a;
+  --primary-hover: #e09a2a;
+  --primary-foreground: #0d0804;
+  --primary-text: #e09a2a;
+
+  --secondary: #221208;
+  --secondary-foreground: #f5eedd;
+  --accent: #221208;
+  --accent-foreground: #f5eedd;
+
+  --border: #2a1608;
+  --border-strong: #8a6343;
+  --input: #8a6343;
+  --ring: #d4860a;
+
+  --positive: #52b040;
+  --positive-subtle: #152612;
+  --negative: #ec5b45;
+  --negative-subtle: #2b130e;
+  --destructive: #ec5b45;
+  --destructive-foreground: #0d0804;
+  --warning: #e09a2a;
+  --warning-subtle: #291b08;
+
+  --chart-income: #52b040;
+  --chart-expense: #ec5b45;
+  --chart-projected: #e09a2a;
+  --chart-grid: #3d2414;
+  --chart-axis: #b88458;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface-hover: var(--surface-hover);
+  --color-label-accent: var(--label-accent);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-positive-subtle: var(--positive-subtle);
+  --color-negative: var(--negative);
+  --color-negative-subtle: var(--negative-subtle);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
