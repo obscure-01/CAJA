@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+private-docs/
+package-lock.json
+next-env.d.ts
+/README.md
