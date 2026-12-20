@@ -1,0 +1,13 @@
+# Normalize all text files to LF across Windows and Linux CI
+* text=auto eol=lf
+
+# Explicitly mark binary assets
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
