@@ -149,4 +149,15 @@ vite.config.ts.timestamp-*
 .turbo
 
 # Private project documentation
-/CAJA — Project Baseline Document.pdf
+/private-docs/
+
+# Next.js generated types, build output, and Vercel local state
+next-env.d.ts
+/build
+.vercel
+.DS_Store
+*.pem
+
+# Automated test artifacts
+/playwright-report/
+/test-results/
